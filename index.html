@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game_Short Studio — Vertical Gaming Highlights &amp; Creator Publishing</title>
+  <meta name="description" content="Open-source vertical short-form video studio for Action RPG &amp; gaming creators. Prepare 9:16 60fps clips with safe-zone QC and creator-controlled TikTok &amp; YouTube Shorts publishing." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --panel-2: #192233;
+      --border: #263248;
+      --text: #e6edf7;
+      --muted: #93a4bf;
+      --cyan: #25f4ee;
+      --pink: #fe2c55;
+      --accent: #38bdf8;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #162238 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 16px 20px;
+      background: rgba(19, 26, 38, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 34px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--pink), var(--cyan));
+      display: grid;
+      place-items: center;
+      color: #0b0f17;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 44px 34px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(37, 244, 238, 0.12);
+      border: 1px solid rgba(37, 244, 238, 0.35);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 14px; font-size: clamp(1.8rem, 3.6vw, 2.75rem); line-height: 1.18; }
+    .lead { color: var(--muted); font-size: 1.05rem; max-width: 720px; margin: 0 0 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--panel-2);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, #fe2c55, #e11d48);
+      border-color: rgba(254, 44, 85, 0.6);
+      color: #ffffff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .steps {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 28px;
+    }
+    .steps h2 { margin: 0 0 14px; font-size: 1.25rem; }
+    .steps ol { margin: 0; padding-left: 20px; color: var(--muted); }
+    .steps li { margin-bottom: 8px; }
+    .steps strong { color: var(--text); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">GS</span>
+        <span>Game_Short Studio</span>
+      </a>
+      <div class="nav-links">
+        <a href="./composer.html">TikTok Publisher</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/ATJOB-afk/game-short-site" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Open-Source Creator Tool · 9:16 60FPS Gameplay Studio</span>
+      <h1>Turn 16:9 Action RPG Highlights into Verified Vertical Shorts &amp; TikTok Posts</h1>
+      <p class="lead">
+        Game_Short Studio helps gaming creators frame, loudness-normalize, verify safe zones, and publish original gameplay clips directly to their own authorized TikTok and YouTube Shorts channels — with full creator control over captions, privacy, and interaction settings before every upload.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./composer.html">Open TikTok Direct Post Composer →</a>
+        <a class="btn" href="https://github.com/ATJOB-afk/game-short-site" target="_blank" rel="noopener">View Open-Source Pipeline on GitHub ↗</a>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h3>1. Pure Gameplay &amp; Safe-Zone QC</h3>
+        <p>Preserves original 60fps gameplay and audio (-16 LUFS) with automated 3-platform HUD safe-zone checks so UI buttons never obscure combat or subtitles.</p>
+      </div>
+      <div class="card">
+        <h3>2. Official TikTok Login Kit</h3>
+        <p>Creators independently authenticate their own TikTok account via OAuth 2.0. Game_Short fetches live creator info and allowed privacy levels before any post.</p>
+      </div>
+      <div class="card">
+        <h3>3. Express Creator Control</h3>
+        <p>Every Direct Post requires manual privacy selection, explicit Comment/Duet/Stitch choices, Commercial Content disclosure review, and TikTok Music Usage confirmation.</p>
+      </div>
+    </div>
+
+    <section class="steps">
+      <h2>How Creator Publishing Works</h2>
+      <ol>
+        <li><strong>Prepare Your Clip:</strong> Export a 9:16 vertical MP4 highlight using the open-source <code>game-short</code> CLI or your preferred video editor.</li>
+        <li><strong>Connect Your TikTok Account:</strong> Open the <a href="./composer.html" style="color: var(--cyan);">TikTok Direct Post Composer</a> and authorize your account via TikTok Login Kit (<code>user.info.basic</code>, <code>video.publish</code>, <code>video.upload</code>).</li>
+        <li><strong>Preview &amp; Configure Settings:</strong> Preview your video, edit your caption, manually choose your privacy level and interaction toggles, and review TikTok's Music Usage Confirmation.</li>
+        <li><strong>Publish or Send to Inbox Draft:</strong> Upload chunks securely via the Official TikTok Content Posting API v2 and monitor live processing status until published.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <div>© 2026 Game_Short Studio · Open-Source Gaming Creator Workflow</div>
+      <div>
+        <a href="./composer.html">TikTok Composer</a> ·
+        <a href="./terms.html">Terms of Service</a> ·
+        <a href="./privacy.html">Privacy Policy</a> ·
+        <a href="https://github.com/ATJOB-afk/game-short-site" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

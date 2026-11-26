@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Game_Short Studio</title>
+  <style>
+    :root { --bg: #0b0f17; --panel: #131a26; --border: #263248; --text: #e6edf7; --muted: #93a4bf; --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; line-height: 1.65; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 36px 20px 64px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 34px 30px; }
+    h1 { margin: 0 0 6px; font-size: 1.85rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+    h2 { margin: 26px 0 8px; font-size: 1.15rem; color: #f8fafc; }
+    p, li { color: var(--muted); font-size: 0.95rem; }
+    code { background: #0d131d; padding: 2px 6px; border-radius: 5px; color: #7dd3fc; font-size: 0.88em; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back { display: inline-block; margin-bottom: 18px; font-weight: 600; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="./index.html">← Back to Game_Short Studio</a>
+    <article class="card">
+      <h1>Privacy Policy</h1>
+      <div class="meta">Effective Date: November 26, 2026 · Application: Game_Short Studio</div>
+
+      <p>This Privacy Policy describes how <strong>Game_Short Studio</strong> collects, uses, stores, and protects information when you use our open-source creator studio and optional TikTok / YouTube publishing integrations.</p>
+
+      <h2>1. Data We Access via TikTok APIs</h2>
+      <p>When you voluntarily connect your TikTok account using TikTok Login Kit, Game_Short Studio requests only the minimum scopes needed for publishing:</p>
+      <ul>
+        <li><code>user.info.basic</code>: Reads your TikTok display name, avatar, and Open ID to display which creator account is connected before you publish.</li>
+        <li><code>video.publish</code>: Queries your creator posting settings (<code>creator_info/query</code>: allowed privacy options, comment/duet/stitch availability, maximum duration) and uploads videos you explicitly submit via TikTok Direct Post.</li>
+        <li><code>video.upload</code>: Uploads videos you explicitly choose to send to your TikTok Inbox Drafts.</li>
+      </ul>
+
+      <h2>2. How Data &amp; OAuth Tokens Are Stored</h2>
+      <ul>
+        <li><strong>Local-First Storage:</strong> Game_Short Studio is an open-source creator tool. OAuth access tokens and refresh tokens are stored strictly in your own local configuration directory (<code>~/.config/game-short/</code> with restrictive <code>0600</code> file permissions) or your browser session during composer use.</li>
+        <li><strong>No Third-Party Sale or Sharing:</strong> We do not sell, rent, or share your TikTok profile data, tokens, or video files with advertisers or unauthorized third parties. Video bytes are transferred directly to TikTok's official upload servers (<code>open.tiktokapis.com</code>).</li>
+      </ul>
+
+      <h2>3. Data Retention &amp; Deletion</h2>
+      <ul>
+        <li>OAuth tokens remain only on your device until you revoke access or delete the local token file.</li>
+        <li>To immediately disconnect and revoke TikTok access, open the TikTok mobile app and go to <em>Profile → Menu → Settings and privacy → Security → Manage app permissions → Game_Short → Remove access</em>, and delete your local <code>~/.config/game-short/tiktok_token.json</code> file.</li>
+      </ul>
+
+      <h2>4. Third-Party Services</h2>
+      <p>Your use of TikTok and YouTube integrations is also subject to <a href="https://www.tiktok.com/legal/page/row/privacy-policy/en" target="_blank" rel="noopener">TikTok's Privacy Policy</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+
+      <h2>5. Contact</h2>
+      <p>If you have privacy or data-deletion questions, please contact the maintainers via <a href="https://github.com/ATJOB-afk/game-short-site/issues" target="_blank" rel="noopener">github.com/ATJOB-afk/game-short-site/issues</a>.</p>
+    </article>
+  </div>
+</body>
+</html>
