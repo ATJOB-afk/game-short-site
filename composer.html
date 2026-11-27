@@ -138,7 +138,8 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
-      border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      cursor: pointer; text-decoration: none;
     }
     .btn:hover:not(:disabled) { border-color: var(--accent); }
     .btn-tiktok {
@@ -226,7 +227,12 @@
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <span id="connBadge" class="pill pill-warn">Disconnected</span>
-              <button id="btnConnectTikTok" type="button" class="btn btn-tiktok">Connect with TikTok</button>
+              <a
+                id="btnConnectTikTok"
+                class="btn btn-tiktok"
+                href="https://www.tiktok.com/v2/auth/authorize/?client_key=sbawblhrc2ge91ksmv&amp;response_type=code&amp;scope=user.info.basic%2Cvideo.upload%2Cvideo.publish&amp;redirect_uri=https%3A%2F%2Fatjob-afk.github.io%2Fgame-short-site%2Fcomposer.html&amp;state=gs_oauth_live"
+                rel="noopener"
+              >Connect with TikTok</a>
             </div>
           </div>
 
@@ -583,12 +589,12 @@
       el.btnSyncBridge.addEventListener("click", fetchBridgeCreatorInfo);
       el.btnLoadSampleCreator.addEventListener("click", loadSandboxCreator);
 
-      // 1-Click Connect with TikTok Login Kit OAuth
-      el.btnConnectTikTok.addEventListener("click", () => {
+      // 1-Click Connect with TikTok Login Kit OAuth (native <a> link + automatic iframe escape)
+      function refreshConnectLink() {
         const ck = (el.clientKeyInput.value || DEFAULT_CLIENT_KEY).trim();
-        const redirectUri = window.location.origin + window.location.pathname;
+        const redirectUri = "https://atjob-afk.github.io/game-short-site/composer.html";
         const randState = "gs_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-        const url =
+        el.btnConnectTikTok.href =
           "https://www.tiktok.com/v2/auth/authorize/?" +
           new URLSearchParams({
             client_key: ck,
@@ -597,8 +603,16 @@
             redirect_uri: redirectUri,
             state: randState,
           }).toString();
-        window.location.href = url;
-      });
+        try {
+          if (window.self !== window.top) {
+            el.btnConnectTikTok.target = "_blank";
+          }
+        } catch (_) {
+          el.btnConnectTikTok.target = "_blank";
+        }
+      }
+      refreshConnectLink();
+      el.clientKeyInput.addEventListener("input", refreshConnectLink);
 
       el.btnPost.addEventListener("click", async () => {
         if (!validateForm()) return;
